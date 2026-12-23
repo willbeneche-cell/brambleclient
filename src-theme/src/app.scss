@@ -1,0 +1,91 @@
+@use "colors.scss";
+
+@font-face {
+    font-family: "Inter";
+    src: url("/fonts/Inter-Bold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("/fonts/Inter-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("/fonts/Inter-Regular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("/fonts/Inter-Light.ttf") format("truetype");
+    font-weight: 300;
+    font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+*:focus {
+    outline: none;
+}
+
+/* Text fields show their focus through their border. Components may reset outlines, hence the !important. */
+*:focus-visible:not(input, textarea, [contenteditable="true"]) {
+    outline: solid 2px var(--focus-color) !important;
+    outline-offset: 1px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* A sheet of frosted glass, see the tokens for what it can carry */
+.glass {
+    border: solid 1px var(--glass-border-color);
+    border-radius: 12px;
+    background-color: var(--glass-color);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: var(--glass-filter);
+}
+
+/* Only the monochrome icons of the theme, as addons bring colored ones of their own */
+img[src*="img/menu/icon-"]:not([src$="favorite-mark.svg"], [src$="tick-checked.svg"], [src$="premium.svg"]),
+img[src*="img/menu/account/icon-"],
+img[src*="img/menu/altmanager/icon-login"],
+img[src*="img/clickgui/icon-"] {
+    filter: var(--icon-filter);
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    user-select: none;
+    overflow: hidden;
+}
+
+
+::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-color);
+    border-radius: 10px;
+}

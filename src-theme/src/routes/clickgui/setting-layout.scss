@@ -1,0 +1,163 @@
+/* Shared look of the setting editors. A control sits below its label, and moves beside it
+   once the surrounding list, which is a size container, is wide enough. */
+$control-width: var(--control-width, 300px);
+
+@mixin wide {
+  @container (min-width: 480px) {
+    @content;
+  }
+}
+
+/* A slider with its value, which take up the same width as any other control. */
+@mixin slider-control {
+  display: grid;
+  grid-template-areas:
+          "a b c"
+          "d d d";
+  grid-template-columns: minmax(0, 1fr) max-content max-content;
+  align-items: center;
+  column-gap: 5px;
+  padding: 6px 0;
+  color: var(--clickgui-text-color);
+  font-size: 13px;
+
+  @include wide {
+    grid-template-areas: "a d b";
+    grid-template-columns: calc(100% - 305px) minmax(0, 1fr) max-content;
+
+    &.has-suffix {
+      grid-template-areas: "a d b c";
+      grid-template-columns: calc(100% - 305px) minmax(0, 1fr) max-content minmax(42px, max-content);
+    }
+  }
+
+  .name {
+    @include label;
+    grid-area: a;
+  }
+
+  .value {
+    grid-area: b;
+    justify-self: end;
+    margin-left: 6px;
+    white-space: nowrap;
+  }
+
+  .suffix {
+    grid-area: c;
+    color: var(--clickgui-text-dimmed-color);
+    white-space: nowrap;
+  }
+
+  .slider {
+    grid-area: d;
+  }
+}
+
+@mixin label {
+  color: var(--clickgui-text-color);
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+@mixin labelled-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px 20px;
+  align-items: center;
+  padding: 7px 0;
+
+  @include wide {
+    grid-template-columns: minmax(0, 1fr) $control-width;
+  }
+}
+
+@mixin field {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 7px 11px;
+  border: solid 1px var(--clickgui-input-border-color);
+  border-radius: 7px;
+  background-color: var(--clickgui-input-background-color);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--clickgui-text-color) 10%, transparent);
+  color: var(--clickgui-text-color);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+
+  &:hover {
+    border-color: var(--clickgui-text-dimmed-color);
+  }
+
+  &:focus,
+  &:focus-visible {
+    border-color: var(--clickgui-input-focus-border-color);
+    box-shadow: 0 0 0 3px var(--accent-glow-color);
+  }
+
+  &::placeholder {
+    color: var(--clickgui-text-dimmed-color);
+  }
+}
+
+@mixin button {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: solid 1px var(--clickgui-input-border-color);
+  border-radius: 7px;
+  background-color: var(--clickgui-button-background-color);
+  box-shadow: var(--clickgui-button-shadow);
+  color: var(--clickgui-text-color);
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 140ms var(--ease-out);
+
+  &:hover {
+    border-color: var(--accent-color);
+    background-color: var(--clickgui-button-hover-background-color);
+  }
+
+  &:active {
+    background-color: var(--clickgui-button-active-background-color);
+    transform: scale(0.98);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* The line of a group that opens and closes. An arrow with `cover` spans all of it. */
+@mixin group-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+}
+
+@mixin group-title {
+  color: var(--clickgui-text-color);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@mixin group-content {
+  margin-top: 4px;
+  padding: 4px 0 4px 16px;
+  border-left: solid 2px var(--clickgui-setting-group-border-color);
+}
+
+/* A chevron or a tick in the color of the text. The files are white. */
+@mixin masked-icon($name, $size) {
+  flex: 0 0 auto;
+  width: $size;
+  height: $size;
+  background-color: currentColor;
+  mask: url("/img/#{$name}.svg") center / contain no-repeat;
+}

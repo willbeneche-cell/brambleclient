@@ -1,0 +1,17 @@
+/* TODO: scrolling doesnt have padding at top and bottom */
+.menu-list-items {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  padding: 0 10px;
+  height: calc(100% - 20px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  row-gap: 4px;
+}
+
+.sortable-fallback {
+  display: none !important;
+}

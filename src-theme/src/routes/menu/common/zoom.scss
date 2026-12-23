@@ -1,0 +1,18 @@
+/* Shrinks the menus along with the window, but never so far that their text becomes unreadable */
+@mixin menu-zoom {
+  @media (max-width: 1366px), (max-height: 1100px) {
+    zoom: 0.8;
+  }
+
+  @media (max-width: 1200px), (max-height: 700px) {
+    zoom: 0.65;
+  }
+
+  @media (max-width: 900px), (max-height: 540px) {
+    zoom: 0.55;
+  }
+
+  @media (max-width: 560px), (max-height: 320px) {
+    zoom: 0.4;
+  }
+}

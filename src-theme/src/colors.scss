@@ -1,0 +1,261 @@
+/* The menus and the ClickGUI are light glass with graphite text. The HUD lies directly on the
+   world, next to white icons and item counts, and keeps a dark base of its own. */
+:root {
+  /* Foundation */
+  --surface-color: #e8ebf1;
+  --text-color: #1c2430;
+  --text-dimmed-color: #465161;
+
+  --surface-sunken-color: color-mix(in srgb, var(--text-color) 7%, var(--surface-color));
+  --surface-raised-color: color-mix(in srgb, white 72%, var(--surface-color));
+  --surface-hover-color: color-mix(in srgb, var(--text-color) 9%, var(--surface-color));
+  --border-color: color-mix(in srgb, var(--text-color) 13%, transparent);
+  --control-border-color: color-mix(in srgb, var(--text-color) 34%, var(--surface-color));
+  --focus-color: #35496f;
+  --scrollbar-color: color-mix(in srgb, var(--text-color) 30%, transparent);
+
+  /* Glass. The browser only blurs the page and never the Minecraft world behind it, so the
+     opacity alone has to keep the text readable. Dimmed text needs the content
+     glass, and the large one only carries headlines. */
+  --glass-color: color-mix(in srgb, var(--surface-color) 80%, transparent);
+  --glass-large-color: color-mix(in srgb, var(--surface-color) 68%, transparent);
+  --glass-content-color: color-mix(in srgb, var(--surface-color) 90%, transparent);
+  --glass-popup-color: color-mix(in srgb, var(--surface-raised-color) 96%, transparent);
+  --glass-border-color: color-mix(in srgb, var(--text-color) 16%, transparent);
+  --glass-shadow: inset 0 1px color-mix(in srgb, white 75%, transparent), 0 12px 36px color-mix(in srgb, #101722 22%, transparent);
+  --glass-popup-shadow: inset 0 1px white, 0 10px 28px color-mix(in srgb, #101722 26%, transparent);
+  --glass-filter: blur(16px) saturate(120%);
+
+  /* The accent marks lines, indicators and switches. Text takes the text variant, and areas that carry text the fill colors. */
+  --accent-color: #536b99;
+  --accent-text-color: color-mix(in srgb, var(--accent-color) 72%, var(--text-color));
+  --accent-fill-color: color-mix(in srgb, var(--accent-color) 17%, var(--surface-color));
+  --accent-fill-hover-color: color-mix(in srgb, var(--accent-color) 27%, var(--surface-color));
+  --accent-glow-color: color-mix(in srgb, var(--accent-color) 24%, transparent);
+
+  --success-color: #276940;
+  --error-color: #a33422;
+  --premium-color: #5f450d;
+  --warning-color: #8a6410;
+  --grid-color: color-mix(in srgb, var(--surface-color) 22%, transparent);
+
+  /* The icons are white files */
+  --icon-filter: brightness(0) invert(0.16);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* ClickGUI */
+  --clickgui-text-color: var(--text-color);
+  --clickgui-text-dimmed-color: var(--text-dimmed-color);
+  --clickgui-grid-color: var(--grid-color);
+  --clickgui-divider-color: var(--border-color);
+
+  --clickgui-overlay-background-color: color-mix(in srgb, #101722 30%, transparent);
+
+  /* Lies on the glass of the window, which adds up to the content glass */
+  --clickgui-content-background-color: color-mix(in srgb, var(--surface-color) 50%, transparent);
+
+  --clickgui-tab-active-background-color: var(--surface-raised-color);
+  --clickgui-category-hover-background-color: color-mix(in srgb, white 45%, transparent);
+  --clickgui-category-active-background-color: var(--surface-raised-color);
+
+  --clickgui-module-hover-background-color: color-mix(in srgb, white 45%, transparent);
+  --clickgui-module-selected-background-color: var(--accent-fill-color);
+  --clickgui-module-enabled-background-color: color-mix(in srgb, var(--accent-color) 9%, transparent);
+  --clickgui-module-highlight-color: var(--accent-color);
+  --clickgui-module-settings-background-color: color-mix(in srgb, white 50%, transparent);
+
+  --clickgui-input-background-color: var(--surface-raised-color);
+  --clickgui-input-border-color: var(--control-border-color);
+  --clickgui-input-focus-border-color: var(--accent-color);
+  --clickgui-button-background-color: var(--surface-raised-color);
+  --clickgui-button-hover-background-color: white;
+  --clickgui-button-active-background-color: var(--surface-hover-color);
+  --clickgui-button-shadow: 0 1px 2px color-mix(in srgb, var(--text-color) 16%, transparent);
+  --clickgui-setting-group-border-color: color-mix(in srgb, var(--accent-color) 45%, transparent);
+  --clickgui-dropdown-option-active-background-color: var(--accent-fill-color);
+  --clickgui-selection-chip-selected-background-color: var(--accent-fill-color);
+  --clickgui-selection-chip-selected-border-color: var(--accent-color);
+  --clickgui-selection-chip-remove-background-color: color-mix(in srgb, var(--error-color) 14%, transparent);
+  --clickgui-selection-chip-remove-color: var(--error-color);
+  --clickgui-switch-track-color: color-mix(in srgb, var(--text-color) 50%, var(--surface-color));
+  --clickgui-switch-track-active-color: var(--accent-color);
+  --clickgui-switch-thumb-color: white;
+  --clickgui-slider-track-color: color-mix(in srgb, var(--text-color) 22%, var(--surface-color));
+  --clickgui-slider-handle-color: white;
+  --clickgui-slider-fill-color: var(--accent-color);
+  --clickgui-color-picker-border-color: var(--control-border-color);
+  /* Read by the script of the curve editor */
+  --clickgui-curve-accent-color: var(--accent-color);
+  --clickgui-curve-grid-color: var(--border-color);
+  --clickgui-curve-axis-color: var(--clickgui-text-dimmed-color);
+
+  --clickgui-hud-editor-grid-color: var(--clickgui-grid-color);
+  --clickgui-hud-editor-anchor-zone-border-color: color-mix(in srgb, var(--surface-color) 22%, transparent);
+  --clickgui-hud-editor-anchor-zone-background-color: color-mix(in srgb, var(--surface-color) 4%, transparent);
+  --clickgui-hud-editor-anchor-zone-active-border-color: var(--hud-accent-color);
+  --clickgui-hud-editor-anchor-zone-active-background-color: color-mix(in srgb, var(--hud-accent-color) 18%, transparent);
+  --clickgui-hud-editor-anchor-point-color: var(--surface-color);
+  --clickgui-hud-editor-anchor-point-active-color: var(--hud-accent-color);
+  --clickgui-hud-editor-anchor-point-active-ring-color: var(--hud-accent-color);
+  --clickgui-hud-editor-magnetic-guide-color: var(--hud-accent-color);
+  --clickgui-hud-editor-magnetic-reference-background-color: color-mix(in srgb, var(--hud-accent-color) 55%, transparent);
+  --clickgui-hud-editor-draggable-element-outline-color: var(--hud-accent-color);
+  --clickgui-hud-editor-draggable-element-background-color: color-mix(in srgb, var(--hud-accent-color) 30%, transparent);
+  --clickgui-hud-editor-draggable-element-position-outline-color: var(--accent-color);
+  --clickgui-hud-editor-draggable-element-position-background-color: var(--accent-fill-color);
+
+  /* Menu */
+  --menu-text-color: var(--text-color);
+  --menu-text-dimmed-color: var(--text-dimmed-color);
+  --menu-error-color: var(--error-color);
+  --menu-account-premium-color: var(--premium-color);
+  --menu-button-loader-color: var(--menu-text-color);
+
+  --menu-raised-color: color-mix(in srgb, white 45%, transparent);
+  --menu-hover-color: color-mix(in srgb, white 85%, transparent);
+  --menu-pressed-color: var(--accent-fill-color);
+
+  --menu-search-background-color: var(--surface-raised-color);
+  --menu-search-border-color: var(--accent-color);
+  --menu-option-bar-divider-color: var(--border-color);
+  --menu-list-item-hover-background-color: var(--menu-hover-color);
+  --menu-list-item-hover-subtitle-color: var(--menu-text-color);
+  --menu-list-tag-background-color: var(--accent-fill-color);
+  --menu-list-status-text-color: white;
+  --menu-list-motd-background-color: color-mix(in srgb, #141b26 86%, transparent);
+  --menu-child-button-background-color: var(--accent-fill-color);
+  --menu-child-button-hover-background-color: var(--accent-fill-hover-color);
+  --menu-input-background-color: var(--surface-raised-color);
+  --menu-input-error-border-color: var(--menu-error-color);
+  --menu-input-icon-background-color: var(--accent-fill-color);
+  --menu-button-background-color: var(--accent-fill-color);
+  --menu-button-hover-background-color: var(--accent-fill-hover-color);
+  --menu-button-secondary-background-color: var(--surface-sunken-color);
+  --menu-button-secondary-hover-background-color: var(--surface-hover-color);
+  --menu-modal-backdrop-color: color-mix(in srgb, #101722 38%, transparent);
+  --menu-modal-background-color: color-mix(in srgb, var(--surface-color) 96%, transparent);
+  --menu-modal-title-accent-color: var(--accent-color);
+  --menu-modal-close-hover-background-color: var(--surface-hover-color);
+  --menu-modal-tab-background-color: var(--surface-raised-color);
+  --menu-modal-tab-active-border-color: var(--accent-color);
+  --menu-modal-sub-tab-background-color: var(--surface-sunken-color);
+  --menu-modal-sub-tab-active-border-color: var(--accent-color);
+  --menu-select-header-background-color: var(--surface-raised-color);
+  --menu-select-options-background-color: var(--surface-raised-color);
+  --menu-wrapped-setting-header-background-color: var(--surface-raised-color);
+  --menu-wrapped-setting-content-background-color: var(--surface-raised-color);
+  --menu-header-notification-icon-background-color: var(--accent-fill-color);
+  --menu-header-notification-icon-error-background-color: color-mix(in srgb, var(--menu-error-color) 22%, var(--surface-color));
+  --menu-account-search-background-color: var(--surface-raised-color);
+  --menu-account-search-border-color: var(--accent-color);
+
+  /* HUD */
+  --hud-surface-color: color-mix(in srgb, #141b26 90%, var(--tint-color, #e8ebf1));
+  --hud-text-color: #f1f3f7;
+  --hud-text-dimmed-color: #b9c1cf;
+  --hud-accent-color: color-mix(in srgb, var(--accent-color) 58%, white);
+  --hud-accent-fill-color: color-mix(in srgb, var(--accent-color) 58%, var(--hud-surface-color));
+  --hud-error-color: #ec7563;
+  --hud-success-color: #6cba86;
+
+  --watermark-background-color: color-mix(in srgb, var(--hud-surface-color) 68%, transparent);
+
+  --tabgui-base-color: var(--hud-surface-color);
+  --tabgui-text-color: var(--hud-text-color);
+  --tabgui-text-dimmed-color: var(--hud-text-dimmed-color);
+  --tabgui-base-36-color: color-mix(in srgb, var(--tabgui-base-color) 36%, transparent);
+  --tabgui-base-50-color: color-mix(in srgb, var(--tabgui-base-color) 50%, transparent);
+  --tabgui-base-68-color: color-mix(in srgb, var(--tabgui-base-color) 68%, transparent);
+  --tabgui-icon-background-color: var(--tabgui-base-68-color);
+  --tabgui-category-background-color: var(--tabgui-base-50-color);
+  --tabgui-category-active-background-color: var(--hud-accent-fill-color);
+  --tabgui-module-selected-background-color: var(--tabgui-base-36-color);
+  --tabgui-modules-background-color: var(--tabgui-base-50-color);
+
+  --arraylist-base-color: var(--hud-surface-color);
+  --arraylist-text-color: var(--hud-text-color);
+  --arraylist-tag-color: var(--hud-text-dimmed-color);
+  --arraylist-background-color: color-mix(in srgb, var(--arraylist-base-color) 68%, transparent);
+  --arraylist-border-color: var(--hud-accent-color);
+
+  --targethud-base-color: var(--hud-surface-color);
+  --targethud-text-color: var(--hud-text-color);
+  --targethud-text-dimmed-color: var(--hud-text-dimmed-color);
+  --targethud-base-30-color: color-mix(in srgb, var(--targethud-base-color) 30%, transparent);
+  --targethud-base-68-color: color-mix(in srgb, var(--targethud-base-color) 68%, transparent);
+  --targethud-background-color: var(--targethud-base-68-color);
+  --targethud-armor-point-background-color: var(--targethud-base-30-color);
+  --targethud-armor-point-active-color: var(--hud-accent-color);
+  --targethud-health-progress-color: var(--hotbar-health-color);
+
+  --blockcounter-base-color: var(--hud-surface-color);
+  --blockcounter-background-color: color-mix(in srgb, var(--blockcounter-base-color) 68%, transparent);
+
+  --hotbar-base-color: var(--hud-surface-color);
+  --hotbar-text-color: var(--hud-text-color);
+  --hotbar-base-68-color: color-mix(in srgb, var(--hotbar-base-color) 68%, transparent);
+  --hotbar-armor-color: #49ead6;
+  --hotbar-air-color: #aac1e3;
+  --hotbar-absorption-color: #d4af37;
+  --hotbar-experience-color: #88c657;
+  --hotbar-health-color: #fc4130;
+  --hotbar-hunger-color: #b88458;
+  --hotbar-status-background-color: var(--hotbar-base-68-color);
+  --hotbar-slot-background-color: var(--hotbar-base-68-color);
+  --hotbar-slot-border-color: var(--hud-accent-color);
+  --hotbar-item-name-background-color: var(--hotbar-base-68-color);
+
+  --scoreboard-base-color: var(--hud-surface-color);
+  --scoreboard-base-50-color: color-mix(in srgb, var(--scoreboard-base-color) 50%, transparent);
+  --scoreboard-base-68-color: color-mix(in srgb, var(--scoreboard-base-color) 68%, transparent);
+  --scoreboard-header-background-color: var(--scoreboard-base-68-color);
+  --scoreboard-body-background-color: var(--scoreboard-base-50-color);
+
+  --keystrokes-base-color: var(--hud-surface-color);
+  --keystrokes-text-color: var(--hud-text-color);
+  --keystrokes-background-color: color-mix(in srgb, var(--keystrokes-base-color) 68%, transparent);
+  --keystrokes-active-color: var(--hud-accent-fill-color);
+
+  --item-damage-base-color: var(--hud-surface-color);
+  --item-damage-background-color: color-mix(in srgb, var(--item-damage-base-color) 68%, transparent);
+  --item-enchant-glow-start-color: rgba(112, 48, 160, 0.8);
+  --item-enchant-glow-end-color: rgba(255, 105, 180, 0);
+  --item-count-shadow-color: #000000;
+  --inventory-background-color: color-mix(in srgb, var(--hud-surface-color) 50%, transparent);
+
+  --keybinds-base-color: var(--hud-surface-color);
+  --keybinds-text-color: var(--hud-text-color);
+  --keybinds-enabled-color: var(--hud-success-color);
+  --keybinds-base-68-color: color-mix(in srgb, var(--keybinds-base-color) 68%, transparent);
+  --keybinds-text-muted-color: color-mix(in srgb, var(--keybinds-text-color) 65%, transparent);
+  --keybinds-background-color: var(--keybinds-base-68-color);
+  --keybinds-header-background-color: var(--scoreboard-base-50-color);
+  --keybinds-accent-color: var(--hud-accent-color);
+
+  --effects-amplifier-color: var(--hud-error-color);
+  --effects-name-color: var(--hud-text-color);
+  --effects-background-color: color-mix(in srgb, var(--hud-surface-color) 50%, transparent);
+  --effects-duration-color: var(--hud-text-color);
+
+  --notification-background-color: color-mix(in srgb, var(--hud-surface-color) 68%, transparent);
+  --notification-success-color: var(--hud-success-color);
+  --notification-error-color: var(--hud-error-color);
+  --notification-info-color: var(--hud-accent-color);
+  --notification-toggle-knob-color: var(--hud-text-color);
+  --notification-title-color: var(--hud-text-color);
+  --notification-message-color: var(--hud-text-dimmed-color);
+
+  /* Special visuals */
+  --tooltip-background-color: var(--text-color);
+  --tooltip-text-color: var(--surface-color);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --glass-color: var(--surface-color);
+    --glass-large-color: var(--surface-color);
+    --glass-content-color: var(--surface-color);
+    --glass-popup-color: var(--surface-raised-color);
+  }
+}

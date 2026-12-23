@@ -1,0 +1,51 @@
+name: Release
+
+# Actions > Release > Run workflow publishes the version in gradle.properties, which Bramble Launcher then offers.
+on:
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: Pre-release, only for players who show nightly builds
+        type: boolean
+        default: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - name: Read versions
+        id: versions
+        run: |
+          set -euo pipefail
+          echo "mod=$(sed -n 's/^mod_version=//p' gradle.properties)" >> "$GITHUB_OUTPUT"
+          echo "jdk=$(sed -n 's/^jdk *= *"\(.*\)"/\1/p' gradle/libs.versions.toml)" >> "$GITHUB_OUTPUT"
+      - name: Setting up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Setting up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: ${{ steps.versions.outputs.jdk }}
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        # Files uploaded in the browser are not executable
+        run: bash ./gradlew releaseFiles
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.versions.outputs.mod }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          gh release create "v$VERSION" build/release/* --target "$GITHUB_SHA" \
+            --title "Bramble $VERSION" --generate-notes --prerelease="$PRERELEASE"
