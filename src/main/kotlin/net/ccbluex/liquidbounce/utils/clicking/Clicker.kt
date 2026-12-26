@@ -31,6 +31,7 @@ import net.ccbluex.liquidbounce.event.handler
 import net.ccbluex.liquidbounce.features.module.modules.render.debug.debugParameter
 import net.ccbluex.liquidbounce.utils.client.mc
 import net.ccbluex.liquidbounce.utils.client.player
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
 import net.ccbluex.liquidbounce.utils.entity.hasCooldown
 import net.ccbluex.liquidbounce.utils.kotlin.EventPriorityConvention
 import net.minecraft.client.KeyMapping
@@ -159,7 +160,7 @@ open class Clicker<T>(
         debugParameter("Item Cooldown") { itemCooldown?.cooldownProgress() ?: 0.0f }
 
         val clicks = plan.consume({ passesMissCooldown && itemCooldown?.isCooldownPassed() != false }) {
-            block().also { success ->
+            CreamyKeysCompat.runClick { block() }.also { success ->
                 if (success) {
                     itemCooldown?.newCooldown()
                     ticksSinceLastClick = 0

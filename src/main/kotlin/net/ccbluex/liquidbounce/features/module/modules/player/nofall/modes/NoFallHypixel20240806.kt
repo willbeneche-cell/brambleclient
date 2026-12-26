@@ -37,6 +37,7 @@ internal object NoFallHypixel20240806 : NoFallMode("HypixelPacket") {
 
     val repeatable = tickHandler {
         if (player.fallDistance - player.deltaMovement.y >= 3.3 && voidCheck()) {
+            fallSound()
             Timer.requestTimerSpeed(0.5f, Priority.IMPORTANT_FOR_PLAYER_LIFE, ModuleNoFall)
             network.send(MovePacketType.ON_GROUND_ONLY.generatePacket().apply {
                 onGround = true

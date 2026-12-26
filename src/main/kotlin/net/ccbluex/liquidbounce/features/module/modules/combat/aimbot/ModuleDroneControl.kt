@@ -19,6 +19,8 @@
 
 package net.ccbluex.liquidbounce.features.module.modules.combat.aimbot
 
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
+
 import net.ccbluex.agent.simulation.PositionExtrapolation
 import net.ccbluex.liquidbounce.event.events.GameTickEvent
 import net.ccbluex.liquidbounce.event.handler
@@ -81,7 +83,7 @@ object ModuleDroneControl : ClientModule("DroneControl", ModuleCategories.COMBAT
 
             mayShoot = false
         } else {
-            interaction.useItem(player, InteractionHand.MAIN_HAND)
+            CreamyKeysCompat.useItem(interaction, player, InteractionHand.MAIN_HAND)
         }
     }
 

@@ -125,6 +125,7 @@ internal object NoFallBlink : NoFallMode("Blink") {
         val packet = event.packet
 
         if (packet is ServerboundMovePlayerPacket && blinkFall) {
+            fallSound()
             packet.onGround = true
         }
     }

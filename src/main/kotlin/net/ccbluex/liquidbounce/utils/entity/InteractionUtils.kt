@@ -24,6 +24,7 @@ import net.ccbluex.liquidbounce.utils.aiming.data.Rotation
 import net.ccbluex.liquidbounce.utils.block.SwingMode
 import net.ccbluex.liquidbounce.utils.client.mc
 import net.ccbluex.liquidbounce.utils.client.player
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
 import net.ccbluex.liquidbounce.utils.network.useItem
 import net.minecraft.client.multiplayer.MultiPlayerGameMode
 import net.minecraft.world.InteractionHand
@@ -85,6 +86,7 @@ fun useItem(
     val useItemResult = gameMode.useItem(player, hand, yRot, xRot)
 
     if (useItemResult is InteractionResult.Success) {
+        CreamyKeysCompat.mouseClick()
         if (useItemResult.swingSource === SwingSource.PREDICTED) {
             swingMode.interactSwing(hand)
         }
@@ -136,6 +138,10 @@ fun interactEntity(
 
     // ViaVersion handles 1.7.6/1.21.11/current protocol of this packet
     val result = gameMode.interact(player, entity, hitResult, hand)
+
+    if (result.consumesAction()) {
+        CreamyKeysCompat.mouseClick()
+    }
 
     if (result.shouldSwingHand()) {
         swingMode.interactSwing(hand)
@@ -202,6 +208,7 @@ fun interactBlock(
     val oldCount = itemStack.count
     val useResult = gameMode.useItemOn(player, hand, hitResult)
     if (useResult is InteractionResult.Success) {
+        CreamyKeysCompat.mouseClick()
         if (useResult.swingSource === SwingSource.PREDICTED) {
             swingMode.interactSwing(hand)
             if (!itemStack.isEmpty && (itemStack.count != oldCount || player.hasInfiniteMaterials())) {

@@ -49,6 +49,7 @@ internal object NoFallBlocksMC20250719 : NoFallMode("BlocksMC") {
         when (val packet = event.packet) {
             is ServerboundMovePlayerPacket -> {
                 if (player.onGround() && shouldClip) {
+                    fallSound()
                     packet.y -= 0.1
                 }
             }

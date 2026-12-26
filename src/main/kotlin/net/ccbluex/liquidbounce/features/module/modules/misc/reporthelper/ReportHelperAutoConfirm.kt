@@ -19,6 +19,8 @@
 
 package net.ccbluex.liquidbounce.features.module.modules.misc.reporthelper
 
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
+
 import net.ccbluex.liquidbounce.config.types.group.ModeValueGroup
 import net.ccbluex.liquidbounce.config.types.group.ToggleableValueGroup
 import net.ccbluex.liquidbounce.event.events.ScreenEvent
@@ -85,7 +87,7 @@ internal object ReportHelperAutoConfirm : ToggleableValueGroup(ModuleReportHelpe
                 return
             }
 
-            interaction.handleContainerInput(
+            CreamyKeysCompat.containerClick(interaction,
                 screen.syncId,
                 11,
                 0,
@@ -111,7 +113,7 @@ internal object ReportHelperAutoConfirm : ToggleableValueGroup(ModuleReportHelpe
 
             val diamondSwordId = slots.firstOrNull { it.itemStack.`is`(Items.DIAMOND_SWORD) } ?: return
 
-            interaction.handleContainerInput(
+            CreamyKeysCompat.containerClick(interaction,
                 screen.syncId,
                 diamondSwordId.slotInContainer,
                 0,

@@ -65,6 +65,7 @@ internal object NoFallCancel : NoFallMode("Cancel") {
 
             is ServerboundMovePlayerPacket -> {
                 if (player.fallDistance >= fallDistance.activeMode.value) {
+                    if (!player.onGround()) fallSound()
                     isFalling = true
 
                     event.cancelEvent()

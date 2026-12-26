@@ -18,6 +18,8 @@
  */
 package net.ccbluex.liquidbounce.features.module.modules.player.autoshop
 
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
+
 import it.unimi.dsi.fastutil.ints.IntArrayList
 import it.unimi.dsi.fastutil.ints.IntList
 import it.unimi.dsi.fastutil.objects.Object2IntArrayMap
@@ -150,7 +152,7 @@ object ModuleAutoShop : ClientModule("AutoShop", ModuleCategories.PLAYER) {
         }
 
         val prevShopStacks = (mc.gui.screen() as ContainerScreen).stacks()
-        interaction.handleContainerInput(
+        CreamyKeysCompat.containerClick(interaction,
             (mc.gui.screen() as ContainerScreen).menu.containerId,
             nextCategorySlot,
             0,
@@ -170,7 +172,7 @@ object ModuleAutoShop : ClientModule("AutoShop", ModuleCategories.PLAYER) {
     private suspend fun buyItem(itemSlot: Int, shopElement: ShopElement) {
         val currentInventory = AutoShopInventoryManager.getInventoryItems()
 
-        interaction.handleContainerInput(
+        CreamyKeysCompat.containerClick(interaction,
             (mc.gui.screen() as ContainerScreen).menu.containerId,
             itemSlot,
             0,
@@ -217,7 +219,7 @@ object ModuleAutoShop : ClientModule("AutoShop", ModuleCategories.PLAYER) {
 
             delay(QuickPurchaseMode.delayMs.random().milliseconds)
 
-            interaction.handleContainerInput(
+            CreamyKeysCompat.containerClick(interaction,
                 (mc.gui.screen() as ContainerScreen).menu.containerId,
                 slot,
                 0,

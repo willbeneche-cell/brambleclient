@@ -32,6 +32,7 @@ internal object NoFallSpartanPhase524 : NoFallMode("Spartan-Phase524", aliases =
 
     val repeatable = tickHandler {
         if (player.fallDistance > 2f) {
+            fallSound()
             network.send(ServerboundMovePlayerPacket.StatusOnly(true, player.horizontalCollision))
             waitTicks(1)
         }

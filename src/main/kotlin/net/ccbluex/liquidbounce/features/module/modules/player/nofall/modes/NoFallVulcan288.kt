@@ -41,6 +41,7 @@ internal object NoFallVulcan288 : NoFallMode("Vulcan-2.8.8", aliases = listOf("V
             // Check if the player is falling into the void and set safety expand to 0.0 - otherwise,
             // the player will be teleported to the void and flag
             && !player.doesNotCollideBelow(until = voidThreshold.toDouble())) {
+            fallSound()
             // Rewrite the packet to make the server think we're on the ground
             packet.onGround = true
 

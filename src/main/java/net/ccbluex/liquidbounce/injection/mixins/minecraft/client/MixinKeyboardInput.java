@@ -24,6 +24,7 @@ import net.ccbluex.liquidbounce.event.events.MovementInputEvent;
 import net.ccbluex.liquidbounce.event.events.SprintEvent;
 import net.ccbluex.liquidbounce.utils.aiming.RotationManager;
 import net.ccbluex.liquidbounce.utils.aiming.features.MovementCorrection;
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat;
 import net.ccbluex.liquidbounce.utils.movement.DirectionalInput;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.KeyboardInput;
@@ -38,6 +39,9 @@ import static net.minecraft.util.Mth.DEG_TO_RAD;
 @Mixin(KeyboardInput.class)
 public abstract class MixinKeyboardInput extends MixinClientInput {
 
+    @Unique
+    private int creamyKeys$syntheticInput;
+
     @ModifyExpressionValue(method = "tick", at = @At(value = "NEW", target = "(ZZZZZZZ)Lnet/minecraft/world/entity/player/Input;"))
     private Input modifyInput(Input original) {
         this.initial = original;
@@ -49,6 +53,20 @@ public abstract class MixinKeyboardInput extends MixinClientInput {
 
         var sprintEvent = new SprintEvent(directionalInput, original.sprint(), SprintEvent.Source.INPUT);
         EventManager.INSTANCE.callEvent(sprintEvent);
+
+        // Only report newly pressed keys added by the client. Physical input is already audible in Creamy Keys.
+        int synthetic = (untransformedDirectionalInput.getForwards() && !original.forward() ? 1 : 0)
+                | (untransformedDirectionalInput.getBackwards() && !original.backward() ? 2 : 0)
+                | (untransformedDirectionalInput.getLeft() && !original.left() ? 4 : 0)
+                | (untransformedDirectionalInput.getRight() && !original.right() ? 8 : 0)
+                | (event.getJump() && !original.jump() ? 16 : 0)
+                | (event.getSneak() && !original.shift() ? 32 : 0)
+                | (sprintEvent.getSprint() && !original.sprint() ? 64 : 0);
+        int pressed = synthetic & ~creamyKeys$syntheticInput;
+        creamyKeys$syntheticInput = synthetic;
+        for (int i = 0; i < Integer.bitCount(pressed); i++) {
+            CreamyKeysCompat.keyPress();
+        }
 
         // Store the untransformed input for later use
         this.untransformed = new Input(

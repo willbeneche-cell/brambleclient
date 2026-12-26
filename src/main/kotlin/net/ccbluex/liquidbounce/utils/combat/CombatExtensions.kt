@@ -39,6 +39,7 @@ import net.ccbluex.liquidbounce.utils.client.mc
 import net.ccbluex.liquidbounce.utils.client.network
 import net.ccbluex.liquidbounce.utils.client.player
 import net.ccbluex.liquidbounce.utils.client.world
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
 import net.ccbluex.liquidbounce.utils.entity.isWithinWorldBorder
 import net.ccbluex.liquidbounce.utils.entity.squaredBoxedDistanceTo
 import net.ccbluex.liquidbounce.utils.world.getEntitiesInCube
@@ -264,6 +265,7 @@ fun attackEntity(entity: Entity, swing: SwingMode, keepSprint: Boolean = false):
     // You HAVE to look at the entity before attacking it.
     if (piercingWeapon != null && !interaction.isSpectator) {
         interaction.piercingAttack(itemStack.attackAnimation, piercingWeapon)
+        CreamyKeysCompat.mouseClick()
         return true
     }
 
@@ -324,5 +326,6 @@ fun attackEntity(entity: Entity, swing: SwingMode, keepSprint: Boolean = false):
         }
     }
 
+    CreamyKeysCompat.mouseClick()
     return true
 }

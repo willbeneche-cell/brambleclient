@@ -31,6 +31,7 @@ internal object NoFallVerus : NoFallMode("Verus-b3896", aliases = listOf("Verus"
     val packetHandler = handler<PacketEvent> {
         val packet = it.packet
         if (packet is ServerboundMovePlayerPacket && player.fallDistance > 3.35) {
+            fallSound()
             packet.onGround = true
             player.fallDistance = 0.0
             player.deltaMovement.y = 0.0

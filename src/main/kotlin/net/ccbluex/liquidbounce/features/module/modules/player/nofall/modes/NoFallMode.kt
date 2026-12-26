@@ -22,6 +22,7 @@ package net.ccbluex.liquidbounce.features.module.modules.player.nofall.modes
 import net.ccbluex.liquidbounce.config.types.group.Mode
 import net.ccbluex.liquidbounce.config.types.group.ModeValueGroup
 import net.ccbluex.liquidbounce.features.module.modules.player.nofall.ModuleNoFall
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
 import net.minecraft.world.entity.ai.attributes.Attributes
 
 abstract class NoFallMode(name: String, aliases: List<String> = emptyList()) : Mode(name, aliases) {
@@ -29,4 +30,6 @@ abstract class NoFallMode(name: String, aliases: List<String> = emptyList()) : M
         get() = ModuleNoFall.modes
 
     protected val playerSafeFallDistance get() = player.getAttributeValue(Attributes.SAFE_FALL_DISTANCE)
+
+    protected fun fallSound() = CreamyKeysCompat.fallAction()
 }

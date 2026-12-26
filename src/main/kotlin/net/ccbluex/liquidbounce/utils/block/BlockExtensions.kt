@@ -46,6 +46,7 @@ import net.ccbluex.liquidbounce.utils.client.isOlderThan1_21_2
 import net.ccbluex.liquidbounce.utils.client.mc
 import net.ccbluex.liquidbounce.utils.client.player
 import net.ccbluex.liquidbounce.utils.client.world
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
 import net.ccbluex.liquidbounce.utils.math.boundsOrNull
 import net.ccbluex.liquidbounce.utils.math.distanceToSqr
 import net.ccbluex.liquidbounce.utils.math.intersects
@@ -510,6 +511,7 @@ fun doPlacement(
             if (!stack.isEmpty) {
                 val useItemResult = interaction.useItem(player, hand, rotation.yRot, rotation.xRot)
                 if (useItemResult is Success) {
+                    CreamyKeysCompat.mouseClick()
                     if (useItemResult.swingSource == SwingSource.PREDICTED && onItemUseSuccess()) {
                         swingMode.interactSwing(hand)
                     }
@@ -520,6 +522,7 @@ fun doPlacement(
         }
 
         useItemOnResult.consumesAction() -> {
+            CreamyKeysCompat.mouseClick()
             val wasStackUsed = !stack.isEmpty && (stack.count != count || player.hasInfiniteMaterials())
 
             handleActionsOnAccept(hand, useItemOnResult, wasStackUsed, onPlacementSuccess, swingMode)

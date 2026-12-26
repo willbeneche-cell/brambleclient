@@ -23,6 +23,7 @@ import net.ccbluex.liquidbounce.event.handler
 import net.ccbluex.liquidbounce.features.module.ClientModule
 import net.ccbluex.liquidbounce.features.module.ModuleCategories
 import net.ccbluex.liquidbounce.utils.block.state
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
 import net.minecraft.client.KeyMapping
 import net.minecraft.world.phys.BlockHitResult
 import net.minecraft.world.phys.HitResult
@@ -48,6 +49,7 @@ object ModuleAutoBreak : ClientModule("AutoBreak", ModuleCategories.PLAYER) {
                 if (!interaction.isDestroying) {
                     // First click
                     KeyMapping.click(mc.options.keyAttack.key)
+                    CreamyKeysCompat.mouseClick()
                 }
                 event.isPressed = true
             }

@@ -19,6 +19,8 @@
 
 package net.ccbluex.liquidbounce.features.module.modules.combat.velocity.mode
 
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
+
 import net.ccbluex.liquidbounce.event.events.BlinkPacketEvent
 import net.ccbluex.liquidbounce.event.events.PacketEvent
 import net.ccbluex.liquidbounce.event.events.PlayerTickEvent
@@ -144,7 +146,7 @@ internal object VelocityGrim2371 : VelocityMode("Grim-2.3.71", aliases = listOf(
 
             BlinkManager.flush(TransferOrigin.INCOMING)
 
-            if (interaction.useItemOn(player, InteractionHand.MAIN_HAND, hitResult).shouldSwingHand()) {
+            if (CreamyKeysCompat.useItemOn(interaction, player, InteractionHand.MAIN_HAND, hitResult).shouldSwingHand()) {
                 SwingMode.DO_NOT_HIDE.interactSwing(InteractionHand.MAIN_HAND)
             }
 

@@ -19,6 +19,8 @@
 
 package net.ccbluex.liquidbounce.features.module.modules.player.autoqueue.actions
 
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
+
 import net.ccbluex.liquidbounce.event.requires
 import net.ccbluex.liquidbounce.event.waitTicks
 import net.ccbluex.liquidbounce.features.module.modules.player.autoqueue.ModuleAutoQueue
@@ -38,7 +40,7 @@ object AutoQueueActionUseItem : AutoQueueAction("UseItem") {
         SilentHotbar.selectSlotSilently(ModuleAutoQueue, slot, 20)
         requires { mode.activeMode.test(slot.itemStack) }
         waitTicks(1)
-        interaction.useItem(player, slot.useHand)
+        CreamyKeysCompat.useItem(interaction, player, slot.useHand)
     }
 
 }

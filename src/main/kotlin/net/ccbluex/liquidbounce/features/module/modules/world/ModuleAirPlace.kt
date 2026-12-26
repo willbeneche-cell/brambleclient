@@ -18,6 +18,8 @@
  */
 package net.ccbluex.liquidbounce.features.module.modules.world
 
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
+
 import net.ccbluex.liquidbounce.config.types.group.ToggleableValueGroup
 import net.ccbluex.liquidbounce.event.events.PlayerInteractItemEvent
 import net.ccbluex.liquidbounce.event.events.WorldRenderEvent
@@ -151,7 +153,7 @@ object ModuleAirPlace : ClientModule("AirPlace", ModuleCategories.WORLD) {
     private val placeHandler = handler<PlayerInteractItemEvent> { event ->
         val hitResult = getValidHitResult() ?: return@handler
 
-        val actionResult = interaction.useItemOn(player, event.hand, hitResult)
+        val actionResult = CreamyKeysCompat.useItemOn(interaction, player, event.hand, hitResult)
         if (actionResult.shouldSwingHand()) {
             SwingMode.DO_NOT_HIDE.interactSwing(event.hand)
         }

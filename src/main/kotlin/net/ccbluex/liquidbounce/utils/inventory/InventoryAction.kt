@@ -23,6 +23,7 @@ import net.ccbluex.liquidbounce.utils.client.SilentHotbar
 import net.ccbluex.liquidbounce.utils.client.interaction
 import net.ccbluex.liquidbounce.utils.client.mc
 import net.ccbluex.liquidbounce.utils.client.player
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
 import net.ccbluex.liquidbounce.utils.entity.useItem
 import net.ccbluex.liquidbounce.utils.kotlin.Priority
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
@@ -145,6 +146,7 @@ sealed interface InventoryAction {
         override fun performAction(): Boolean {
             val slotId = slot.getIdForServer(screen) ?: return false
             interaction.handleContainerInput(screen?.syncId ?: 0, slotId, button, actionType, player)
+            CreamyKeysCompat.mouseClick()
             InventoryManager.lastClickedSlot = slotId
 
             return true
@@ -163,6 +165,7 @@ sealed interface InventoryAction {
 
             val slotId = closestEmptySlot.getIdForServer(screen)
             interaction.handleContainerInput(screen.syncId, slotId, 0, ContainerInput.PICKUP, player)
+            CreamyKeysCompat.mouseClick()
             InventoryManager.lastClickedSlot = slotId
             return true
         }

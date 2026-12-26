@@ -28,6 +28,7 @@ internal object NoFallNoGround : NoFallMode("NoGround") {
         val packet = it.packet
 
         if (packet is ServerboundMovePlayerPacket) {
+            if (packet.onGround && player.fallDistance > 0.0) fallSound()
             packet.onGround = false
         }
 

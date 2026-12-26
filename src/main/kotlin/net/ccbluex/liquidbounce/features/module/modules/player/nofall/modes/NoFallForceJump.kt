@@ -64,6 +64,7 @@ internal object NoFallForceJump : NoFallMode("ForceJump") {
      * Forces the player to jump by setting their velocity.
      */
     private fun forceJump() {
+        fallSound()
         player.jumpFromGround()
         player.deltaMovement = player.deltaMovement.copy(y = jumpHeight.toDouble())
         jumpTriggered = true

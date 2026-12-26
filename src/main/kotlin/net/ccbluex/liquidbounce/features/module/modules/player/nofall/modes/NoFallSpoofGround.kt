@@ -39,6 +39,7 @@ internal object NoFallSpoofGround : NoFallMode("SpoofGround") {
 
         // Check if the packet is a PlayerMoveC2SPacket
         if (packet is ServerboundMovePlayerPacket && player.fallDistance >= fallDistance.activeMode.value) {
+            if (!player.onGround()) fallSound()
             // Modify the 'onGround' flag to true, preventing fall damage
             packet.onGround = true
             if (resetFallDistance) {

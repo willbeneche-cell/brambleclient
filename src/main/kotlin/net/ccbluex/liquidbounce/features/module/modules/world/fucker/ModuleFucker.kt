@@ -18,6 +18,8 @@
  */
 package net.ccbluex.liquidbounce.features.module.modules.world.fucker
 
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
+
 import net.ccbluex.fastutil.synchronized
 import net.ccbluex.liquidbounce.config.types.group.ToggleableValueGroup
 import net.ccbluex.liquidbounce.config.types.list.Tagged
@@ -252,7 +254,7 @@ object ModuleFucker : ClientModule(
 
         // Use action should be used if the block is the same as the current target and the action is set to use.
         if (destroyerTarget.action == DestroyAction.USE) {
-            if (interaction.useItemOn(player, InteractionHand.MAIN_HAND, rayTraceResult).shouldSwingHand()) {
+            if (CreamyKeysCompat.useItemOn(interaction, player, InteractionHand.MAIN_HAND, rayTraceResult).shouldSwingHand()) {
                 swingMode.interactSwing(InteractionHand.MAIN_HAND)
             }
 

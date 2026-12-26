@@ -29,6 +29,7 @@ internal object NoFallPacket : NoFallMode("Packet") {
 
     val repeatable = tickHandler {
         if (filter.activeMode.isActive) {
+            if (!player.onGround()) fallSound()
             network.send(packetType.generatePacket().apply {
                 onGround = true
             })

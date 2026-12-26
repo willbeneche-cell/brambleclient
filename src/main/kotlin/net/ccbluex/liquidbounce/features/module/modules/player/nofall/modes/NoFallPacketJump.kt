@@ -40,6 +40,7 @@ internal object NoFallPacketJump : NoFallMode("PacketJump") {
     val tickHandler = handler<PlayerTickEvent> {
         falling = player.fallDistance > fallDistance.activeMode.value
         if (timing.activeMode is Falling && !player.onGround() && falling) {
+            fallSound()
             network.send(packetType.generatePacket().apply {
                 y += 1.0E-9
             })
@@ -53,6 +54,7 @@ internal object NoFallPacketJump : NoFallMode("PacketJump") {
         if (timing.activeMode is Landing &&
             event.packet is ServerboundMovePlayerPacket && event.packet.onGround && falling
         ) {
+            fallSound()
             falling = false
             network.send(packetType.generatePacket().apply {
                 x = player.xo

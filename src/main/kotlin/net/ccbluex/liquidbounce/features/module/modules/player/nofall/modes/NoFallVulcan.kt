@@ -31,6 +31,7 @@ internal object NoFallVulcan : NoFallMode("Vulcan-2.7.7", aliases = listOf("Vulc
     val packetHandler = handler<PacketEvent> {
         val packet = it.packet
         if (packet is ServerboundMovePlayerPacket && player.fallDistance > 7.0) {
+            fallSound()
             packet.onGround = true
             player.fallDistance = 0.0
             player.deltaMovement.y = 0.0

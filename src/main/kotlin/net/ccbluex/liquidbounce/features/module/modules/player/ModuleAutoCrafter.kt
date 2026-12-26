@@ -18,6 +18,8 @@
  */
 package net.ccbluex.liquidbounce.features.module.modules.player
 
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
+
 import net.ccbluex.liquidbounce.config.types.list.Tagged
 import net.ccbluex.liquidbounce.event.tickHandler
 import net.ccbluex.liquidbounce.event.unchanged
@@ -96,7 +98,7 @@ object ModuleAutoCrafter : ClientModule("AutoCrafter", ModuleCategories.PLAYER) 
                 interaction.handlePlaceRecipe(menu.containerId, recipe.id, stackCrafting)
             } else {
                 if (Slots.HotbarAndInventory.mergeableCapacityFor(resultSlot.item) >= resultSlot.item.count) {
-                    interaction.handleContainerInput(
+                    CreamyKeysCompat.containerClick(interaction,
                         menu.containerId, resultSlotId, 0, ContainerInput.QUICK_MOVE, player
                     )
                 } else {
@@ -117,7 +119,7 @@ object ModuleAutoCrafter : ClientModule("AutoCrafter", ModuleCategories.PLAYER) 
                         }
 
                         OnFull.THROW -> {
-                            interaction.handleContainerInput(
+                            CreamyKeysCompat.containerClick(interaction,
                                 menu.containerId, resultSlotId, 1, ContainerInput.THROW, player
                             )
                         }

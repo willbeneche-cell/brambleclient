@@ -36,6 +36,7 @@ internal object NoFallHypixel20240713 : NoFallMode("Hypixel") {
             }
 
             if (doJump && player.onGround()) {
+                fallSound()
                 packet.onGround = false
                 if (!mc.options.keyJump.isDown) {
                     player.setPos(player.position().x, player.position().y + 0.09, player.position().z)

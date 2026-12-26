@@ -18,6 +18,8 @@
  */
 package net.ccbluex.liquidbounce.features.module.modules.player
 
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
+
 import net.ccbluex.liquidbounce.config.types.group.Mode
 import net.ccbluex.liquidbounce.config.types.group.ModeValueGroup
 import net.ccbluex.liquidbounce.config.types.list.Tagged
@@ -159,7 +161,7 @@ object ModuleFastUse : ClientModule("FastUse", ModuleCategories.PLAYER, aliases 
                 val containerId = player.inventoryMenu.containerId
                 val slot = player.inventory.selectedSlot + Inventory.INVENTORY_SIZE
 
-                interaction.handleContainerInput(
+                CreamyKeysCompat.containerClick(interaction,
                     containerId,
                     slot,
                     Inventory.SLOT_OFFHAND,
@@ -167,9 +169,9 @@ object ModuleFastUse : ClientModule("FastUse", ModuleCategories.PLAYER, aliases 
                     player
                 )
 
-                interaction.useItem(player, hand.opposite)
+                CreamyKeysCompat.useItem(interaction, player, hand.opposite)
 
-                interaction.handleContainerInput(
+                CreamyKeysCompat.containerClick(interaction,
                     containerId,
                     slot,
                     Inventory.SLOT_OFFHAND,
@@ -177,7 +179,7 @@ object ModuleFastUse : ClientModule("FastUse", ModuleCategories.PLAYER, aliases 
                     player
                 )
 
-                interaction.useItem(player, hand)
+                CreamyKeysCompat.useItem(interaction, player, hand)
             }
         }
     }

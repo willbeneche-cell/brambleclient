@@ -18,6 +18,8 @@
  */
 package net.ccbluex.liquidbounce.features.module.modules.player.cheststealer.features
 
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat
+
 import net.ccbluex.fastutil.enumSetOf
 import net.ccbluex.liquidbounce.config.types.group.ToggleableValueGroup
 import net.ccbluex.liquidbounce.config.types.list.Tagged
@@ -208,7 +210,7 @@ object FeatureChestAura : ToggleableValueGroup(ModuleChestStealer, "Aura", true)
         }
 
         // Attempt to interact with the block
-        val useItemOnResult = interaction.useItemOn(player, InteractionHand.MAIN_HAND, rayTraceResult)
+        val useItemOnResult = CreamyKeysCompat.useItemOn(interaction, player, InteractionHand.MAIN_HAND, rayTraceResult)
         if (useItemOnResult is InteractionResult.Success) {
             if (useItemOnResult.shouldSwingHand()) {
                 swingMode.interactSwing(InteractionHand.MAIN_HAND)

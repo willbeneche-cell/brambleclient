@@ -1,7 +1,9 @@
 name: Release
 
-# Actions > Release > Run workflow publishes the version in gradle.properties, which Bramble Launcher then offers.
+# Every main commit publishes a build for Bramble Launcher. Manual runs publish a versioned release.
 on:
+  push:
+    branches: [ main ]
   workflow_dispatch:
     inputs:
       prerelease:
@@ -45,7 +47,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.versions.outputs.mod }}
-          PRERELEASE: ${{ inputs.prerelease }}
+          PRERELEASE: ${{ github.event_name == 'workflow_dispatch' && inputs.prerelease || false }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          gh release create "v$VERSION" build/release/* --target "$GITHUB_SHA" \
-            --title "Bramble $VERSION" --generate-notes --prerelease="$PRERELEASE"
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "push" ]; then
+            gh release create "build-$GITHUB_SHA" build/release/* --target "$GITHUB_SHA" \
+              --title "Bramble $VERSION (${GITHUB_SHA:0:12})" --generate-notes --latest
+          else
+            gh release create "v$VERSION" build/release/* --target "$GITHUB_SHA" \
+              --title "Bramble $VERSION" --generate-notes --prerelease="$PRERELEASE"
+          fi

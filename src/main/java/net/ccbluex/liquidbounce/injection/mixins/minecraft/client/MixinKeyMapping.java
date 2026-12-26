@@ -23,8 +23,11 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.ccbluex.liquidbounce.event.EventManager;
 import net.ccbluex.liquidbounce.event.events.KeybindChangeEvent;
 import net.ccbluex.liquidbounce.event.events.KeybindIsPressedEvent;
+import net.ccbluex.liquidbounce.utils.compat.CreamyKeysCompat;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -34,6 +37,9 @@ import java.util.function.Consumer;
 @Mixin(KeyMapping.class)
 public abstract class MixinKeyMapping {
 
+    @Unique
+    private boolean creamyKeys$syntheticDown;
+
     @Inject(method = "setKey", at = @At("RETURN"))
     private void hookSetBoundKey(InputConstants.Key boundKey, CallbackInfo ci) {
         EventManager.INSTANCE.callEvent(KeybindChangeEvent.INSTANCE);
@@ -41,7 +47,22 @@ public abstract class MixinKeyMapping {
 
     @ModifyReturnValue(method = "isDown", at = @At("RETURN"))
     private boolean isPressed(boolean original) {
-        return EventManager.INSTANCE.callEvent(new KeybindIsPressedEvent((KeyMapping) (Object) this, original)).isPressed();
+        KeyMapping binding = (KeyMapping) (Object) this;
+        boolean pressed = EventManager.INSTANCE.callEvent(new KeybindIsPressedEvent(binding, original)).isPressed();
+        boolean synthetic = pressed && !original;
+        boolean newlyPressed = synthetic && !creamyKeys$syntheticDown;
+        creamyKeys$syntheticDown = synthetic;
+        if (newlyPressed) {
+            Minecraft minecraft = Minecraft.getInstance();
+            if (minecraft != null && minecraft.options != null && binding != minecraft.options.keyAttack) {
+                if (binding == minecraft.options.keyUse || binding.key.getType() == InputConstants.Type.MOUSE) {
+                    CreamyKeysCompat.mouseClick();
+                } else {
+                    CreamyKeysCompat.keyPress();
+                }
+            }
+        }
+        return pressed;
     }
 
     /**
